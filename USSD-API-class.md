@@ -101,7 +101,7 @@ To send flash notification:
 
 require '../../vendor/autoload.php';
 
-use YateAPI\USSDTestApp;
+use YateAPI\USSD;
 
 $u = new USSD('http(s)://{host:port}/usgw/ussd.php');
 
