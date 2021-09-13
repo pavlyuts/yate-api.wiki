@@ -13,7 +13,7 @@ Only be called after sucessful `processCallback()`. Answer to the user in the cu
 #### `sessionStop($text = null)`
 Only be called after sucessful `processCallback()`. Finalises the session with messsage to the user which may only be dismissed. If no text suppled, standard message _USSD session finished_ be sent.
 #### notify($msisdn, $message)
-Sends flash USSD nitification be only dismissed, no session. May be sent just after constructor.
+Sends flash USSD notification be only dismissed, no session. May be sent just after constructor.
 #### `inSession()`
 Returns true if callback was processed and session state detected.
 #### `getSessionVars()`
