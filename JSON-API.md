@@ -9,13 +9,12 @@ Create instance, provide config array and logger of your choice, implementing PS
 Config array structure:
 ```
 $config = [
-    //Record for a Yate core component, one for each
-    'hss' => [
+    
+    'hss' => [  //Record for a Yate core component, one for each
         'uri' => 'http(s)://{host:port}/',
         'secret' => 'secret',
     ],
-    // this one be used if no exact record found. Good for MiniCore where all the components on one interface
-    '*' => [
+    '*' => [    // this one be used if no exact record found. Good for MiniCore where all the components on one interface
         'uri' => 'http(s)://{host:port}/',
         'secret' => 'secret',
     ],
