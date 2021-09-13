@@ -56,5 +56,6 @@ If the call is successfull, use methods to retreive results:
   - `->resultRaw()` - original JSON text as received from Yate node
   - `->resultArray()` - JSON converted to associated array
   - `->resultObject()` - JSON converted to an object
+
 For interpretation and use of the result please refer to [Yate docs](https://yatebts.com/documentation/core-network-documentation/)
 
