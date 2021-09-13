@@ -17,7 +17,20 @@ Sends flash USSD nitification be only dismissed, no session. May be sent just af
 #### `inSession()`
 Returns true if callback was processed and session state detected.
 #### `getSessionVars()`
-Returns array of [session-persistent variables](session data storage). It
+Returns current array of [session-persistent variables|session-data-storage]. It will be sent for storage to USSD gateway and retreived on the next callback.
+#### `getVars()`
+Returns all the variables, supplied by GW with it's GET call. Depends of what you have configured on GW.
+#### `getSessionState()`
+Returns session state afeter successfull callback processing:
+  - `start` - it is the first message in mobile-originated session
+  - `progress' - it is some in-session message, session is active
+  - `stop` - session was terminated by user or by error, no future messages from App accepted. Some extra info may be found in the `text` field
+#### `setSessionVars(array $sessionVars)`
+Completely rewrites session-persistent stored vars.
+#### `addSessionVar($name, $value)`
+Add session-persistent variable to array. Rewrites if already exists.
+#### `delSessionVar($name)`
+Removes session-persistent variable. No effect and no error if not exists.
 
 ## Prepare
 USSD gateway must be properly configured to send callback to the endpoint where you catch it. The callback template recommnded to be as follows:
