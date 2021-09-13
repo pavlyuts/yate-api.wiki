@@ -32,7 +32,8 @@ Add session-persistent variable to array. Rewrites if already exists.
 #### `delSessionVar($name)`
 Removes session-persistent variable. No effect and no error if not exists.
 
-## Prepare
+## Usage
+### Preparing USSD GW
 USSD gateway must be properly configured to send callback to the endpoint where you catch it. The callback template recommnded to be as follows:
 ```
 http(s)://{your app uri}?id=${id}&msisdn=${msisdn}&text=${text}&operation=${operation}&sync=${sync}&seq=${seq}&code=${code}&user=${user}&hlr=${hlr}&scf=${scf}&menu_path=${menu_path}&sessiondata=${sessiondata}
@@ -44,10 +45,10 @@ Some hints and extra information for correct setup:
   2. Everythig has no match at `USSD codes` secton will be sent to uri/template configured at `USSD GW` section. Also, any network-oriented session will send all user answers there. No way to route it any other handler.
   3. **Use of sync mode is higly discouraged!** There no way to control gateway behaviour and it may ask for user input or just send message with dismiss button on it own descretion. The wrapper placing operation hint to answer headers as defined in the docs, but it does not work. Use async mode, it is determnistic.
 
-## Application setup
+### Application setup
 Setup web server with PHP support. Create an endpont where USSD GW will send GET requests. Create your appplication.
 
-### Extend USSD class with your application logic
+#### Application, opton1: Extend USSD class with your application logic
 See [USSDTestApp class](https://github.com/pavlyuts/yate-api/blob/master/USSDTestApp.php) as an exaple. Create a script to handle requests with your class, as example:
 ```
 <?php
@@ -60,6 +61,49 @@ $u = new USSDTestApp('http://{host:port}/usgw/ussd.php', '/var/log/ussdtest.log'
 
 $u->run();
 ```
+That's all!
 
+#### Application, opton 2: Use USSD class to handle interacton
+In a script invoked by USSD GW call, do:
+  1. Create USSD class instance with proper uri and logger
+  2. Call `->processCallback()` to setup all the context
+  3. Get the callback data by `->getVars()` and session-persistent data with `->getSessionVars()`
+  4. Do all the application logic, do not forget to update session-persistent data within the class instance.
+  5. Call `->sessionAnswer($message)` to ask user for some input or `->sessionStop($mwssage) for final message.
 
-    
+That's all!
+
+#### Network-initiated session
+To initiate session from network:
+  1. Create USSD class instance with proper URI and logger
+  2. Use `->SessionStart()` method to send the first `$message` to `$msisdn`. User answer will be sent in the callback.
+
+_Pease, mind that all the user answers of network-initiated session be sent to the main calback point under `USSD GW` config section_
+```
+<?php
+
+require '../../vendor/autoload.php';
+
+use YateAPI\USSDTestApp;
+
+$u = new USSD('http(s)://{host:port}/usgw/ussd.php');
+
+echo ($u->sessionStart('{msisdn}', 'This session started from network, your input?') ? 'success' : 'failure') . PHP_EOL;
+```
+
+#### USSD Flash notification
+To send flash notification:
+  1. Create USSD class instance with proper URI and logger
+  2. Use `->notify()` method to send flash `$message` to `$msisdn`
+
+```
+<?php
+
+require '../../vendor/autoload.php';
+
+use YateAPI\USSDTestApp;
+
+$u = new USSD('http(s)://{host:port}/usgw/ussd.php');
+
+echo ($u->notify('{msisdn}', 'This is flash USSD message') ? 'success' : 'failure') . PHP_EOL;
+```
