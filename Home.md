@@ -10,6 +10,9 @@ Classes available:
 - **[[Yate JSON API]]** class wrapping general JSON API to most Yate comonent - both configuration and control.
 - **[[USSD gateway API|USSD-API-class]]** class for USSD gateway interface for creating USSD applications.
 - **[[USSD demo/test application|USSD-Demo-Test-Application]]**, a good for learning and test USSD gateway interaction.
+- **[[USSD Menu/dialogue engine|USSD-Menu-Engine]]**, for easy create USSD menus, dialogues and applications.
+- **[[USSD Menu handler|USSD-Menu-Handler]]**, base class for menu handlers enriched with business logic.
+- **[[USSD Demo Menu handler|USSD-Demo-Menu-Handler]]**, demo class, implementing simple USSD menus with examples of session vars management.
 
 ## Installation
 In the Composer storage. Just add proper require section:
